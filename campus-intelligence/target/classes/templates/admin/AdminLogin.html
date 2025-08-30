@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Campus Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --background: #f0f2f5;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Left Panel - Branding */
+        .brand-panel {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .brand-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="white" x="0" y="0" width="100" height="100"/><path fill="%234361ee" d="M30,30L70,30L70,70L30,70Z"/></svg>');
+            background-size: cover;
+        }
+        
+        .brand-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            background: white;
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .brand-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .brand-description {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .features-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        
+        .features-list i {
+            margin-right: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Right Panel - Login Form */
+        .form-panel {
+            flex: 1;
+            background: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .form-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .form-subtitle {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .form-subtitle a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .form-subtitle a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Security Badge */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .security-badge i {
+            color: var(--primary);
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            cursor: pointer;
+        }
+        
+        /* Two-Factor Section */
+        .two-factor {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .two-factor-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .two-factor-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(248, 150, 30, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: var(--warning);
+        }
+        
+        .two-factor-title {
+            font-weight: 500;
+            font-size: 15px;
+        }
+        
+        .two-factor-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 8px;
+            font-weight: 600;
+        }
+        
+        .two-factor-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 16px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-faculty {
+            background: white;
+            color: #555;
+            border: 1px solid #ddd;
+            margin-top: 15px;
+        }
+        
+        .btn-faculty:hover {
+            background: #f9f9f9;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .brand-panel {
+                padding: 30px;
+                border-radius: 10px 10px 0 0;
+            }
+            
+            .form-panel {
+                padding: 30px;
+                border-radius: 0 0 10px 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .brand-panel, .form-panel {
+                padding: 25px;
+            }
+            
+            .brand-title {
+                font-size: 24px;
+            }
+            
+            .form-title {
+                font-size: 22px;
+            }
+        }
+        
+        /* Form Validation Styles */
+        .error-message {
+            color: var(--danger);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-input.error {
+            border-color: var(--danger);
+        }
+        
+        .form-input.success {
+            border-color: #2ecc71;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animated {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        /* Loading animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Admin specific styles */
+        .admin-feature {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .admin-feature i {
+            margin-right: 10px;
+            color: #4cc9f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel - Branding -->
+        <div class="brand-panel">
+            <div class="brand-background"></div>
+            <div class="brand-content">
+                <div class="logo">
+                    <div class="logo-icon">CI</div>
+                    <span>Campus Intelligence</span>
+                </div>
+                
+                <h2 class="brand-title">Administrator Portal</h2>
+                <p class="brand-description">Access the administrative dashboard to manage system settings, users, and institutional data.</p>
+                
+                <div class="admin-feature animated">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Enhanced security protocols</span>
+                </div>
+                <div class="admin-feature animated delay-1">
+                    <i class="fas fa-database"></i>
+                    <span>System-wide analytics</span>
+                </div>
+                <div class="admin-feature animated delay-2">
+                    <i class="fas fa-users-cog"></i>
+                    <span>User management tools</span>
+                </div>
+                <div class="admin-feature animated delay-3">
+                    <i class="fas fa-cogs"></i>
+                    <span>System configuration</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Panel - Login Form -->
+        <div class="form-panel">
+            <div class="form-header">
+                <h2 class="form-title">Admin Sign In</h2>
+                <p class="form-subtitle">Faculty login? <a href="FacultyLogin.html">Click here</a></p>
+            </div>
+            
+            <div class="security-badge">
+                <i class="fas fa-lock"></i>
+                <span>Secure admin authentication required</span>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Admin ID</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user-shield input-icon"></i>
+                        <input type="text" class="form-input" placeholder="Enter your admin ID" required>
+                    </div>
+                    <div class="error-message">Please enter a valid admin ID</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+                        <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
+                    </div>
+                    <div class="error-message">Please enter your password</div>
+                </div>
+                
+                <div class="two-factor">
+                    <div class="two-factor-header">
+                        <div class="two-factor-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="two-factor-title">Two-Factor Authentication</div>
+                    </div>
+                    <input type="text" class="two-factor-input" placeholder="000000" maxlength="6" pattern="[0-9]{6}" title="Enter 6-digit code">
+                    <div style="font-size: 12px; color: #666; margin-top: 8px;">Enter the 6-digit code from your authenticator app</div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Sign In</button>
+                
+                <button type="button" class="btn btn-faculty" onclick="location.href='FacultyLogin.html'">
+                    <i class="fas fa-chalkboard-teacher"></i> Faculty Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const passwordToggle = document.getElementById('passwordToggle');
+            const passwordInput = document.getElementById('password');
+            const twoFactorInput = document.querySelector('.two-factor-input');
+            
+            // Password visibility toggle
+            passwordToggle.addEventListener('click', function() {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    passwordToggle.classList.remove('fa-eye');
+                    passwordToggle.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    passwordToggle.classList.remove('fa-eye-slash');
+                    passwordToggle.classList.add('fa-eye');
+                }
+            });
+            
+            // Format two-factor input
+            twoFactorInput.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+                if (this.value.length > 6) {
+                    this.value = this.value.slice(0, 6);
+                }
+            });
+            
+            // Form validation
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                const inputs = loginForm.querySelectorAll('input[required]');
+                
+                inputs.forEach(input => {
+                    const errorMessage = input.closest('.form-group')?.querySelector('.error-message');
+                    
+                    // Reset styles and messages
+                    if (errorMessage) {
+                        input.classList.remove('error', 'success');
+                        errorMessage.style.display = 'none';
+                    }
+                    
+                    // Validate required fields
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        input.classList.add('error');
+                        if (errorMessage) errorMessage.style.display = 'block';
+                    } else {
+                        input.classList.add('success');
+                    }
+                });
+                
+                // Validate two-factor code
+                if (twoFactorInput.value.length !== 6) {
+                    isValid = false;
+                    twoFactorInput.classList.add('error');
+                    alert('Please enter a valid 6-digit authentication code');
+                } else {
+                    twoFactorInput.classList.remove('error');
+                }
+                
+                if (isValid) {
+                    // Simulate login process
+                    const submitBtn = loginForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner"></i> Verifying...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate API call with 2FA verification
+                    setTimeout(() => {
+                        // Success - redirect to dashboard
+                        alert('Authentication successful! Redirecting to admin dashboard...');
+                        window.location.href = 'AdminDashboard.html';
+                        
+                        // In case of error, you would reset the button
+                        // submitBtn.innerHTML = originalText;
+                        // submitBtn.disabled = false;
+                        // alert('Login failed. Please check your credentials and try again.');
+                    }, 2000);
+                }
+            });
+            
+            // Real-time validation
+            const inputs = loginForm.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    const errorMessage = this.closest('.form-group')?.querySelector('.error-message');
+                    
+                    // Reset state
+                    if (errorMessage) {
+                        this.classList.remove('error', 'success');
+                        errorMessage.style.display = 'none';
+                    }
+                    
+                    // Validate based on input type
+                    if (this.hasAttribute('required') && !this.value.trim()) {
+                        this.classList.add('error');
+                        if (errorMessage) errorMessage.style.display = 'block';
+                    } else if (this.value) {
+                        this.classList.add('success');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
