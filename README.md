@@ -21,7 +21,15 @@ This is an early-stage build focusing on **core features** and UI flow.
 ## 🛠️ Tech Used
 - **Frontend:** HTML, CSS, JavaScript  
 - **Backend (planned):** Java Spring Boot  
-- **Database (planned):** MySQL  
+- **Database (planned):** MySQL
+
+**Admin Panel**
+<img width="1890" height="878" alt="image" src="https://github.com/user-attachments/assets/33bf3621-4447-431d-8435-99116255261e" />
+**Student Panel**
+<img width="1915" height="872" alt="image" src="https://github.com/user-attachments/assets/3a16300e-c83d-44c2-8f32-d65881d218d6" />
+**AI Insight**
+<img width="1900" height="872" alt="image" src="https://github.com/user-attachments/assets/b5c3c6e2-f480-4f38-a305-0c3e24b07036" />
+
 
 ---
 
